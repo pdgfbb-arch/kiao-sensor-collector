@@ -1,0 +1,33 @@
+name: Collect Kiao Sensor Data
+
+on:
+  schedule:
+    # 每 30 分鐘執行一次
+    - cron: '*/30 * * * *'
+  # 允許在 GitHub 網頁手動按「Run workflow」立即測試
+  workflow_dispatch:
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Fetch sensor reading and upload to Google Sheets
+        env:
+          GAS_WEB_APP_URL: ${{ secrets.GAS_WEB_APP_URL }}
+          DEVICE_IDS: ${{ secrets.DEVICE_IDS || '701' }}
+          MAX_WAIT_SECONDS: '150'
+          TIMEZONE_OFFSET_HOURS: '8'
+        run: python -u fetch_once.py
