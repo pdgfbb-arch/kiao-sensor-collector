@@ -1,11 +1,7 @@
 name: Collect Kiao Sensor Data
 
 on:
-  schedule:
-    # 每 30 分鐘執行一次 (在離峰時間)
-    - cron: '13,43 * * * *'
-  # 允許在 GitHub 網頁手動按「Run workflow」立即測試
-  workflow_dispatch:
+    workflow_dispatch:
 
 jobs:
   collect:
